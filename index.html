@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOSS AI PRO</title>
+  <style>
+    *{box-sizing:border-box;font-family:Arial,sans-serif}
+    body{margin:0;background:#0A0A0A;color:#fff;padding:0 0 95px}
+    .loginWrap{min-height:100vh;background:radial-gradient(circle at 50% 0%,#2A2100 0%,#0A0A0A 55%);padding:30px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+    .bossImg{width:135px;height:135px;margin:0 auto;border-radius:35px;overflow:hidden;border:3px solid #FFD700;box-shadow:0 0 50px rgba(255,215,0,.5);transform:rotate(-2deg)}
+    .bossImg img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .loginWrap h1{font-size:42px;margin:18px 0 2px;letter-spacing:3px}
+    .loginWrap h1 span{color:#FFD700}
+    .loginWrap p{color:#aaa;font-size:13px;margin:0}
+    .loginCard{background:#161616;border:1px solid #2A2A2A;border-radius:24px;padding:22px;margin-top:26px}
+    .pinInput{font-size:26px!important;text-align:center;letter-spacing:12px;padding:16px!important;background:#0A0A0A!important;border:2px solid #FFD700!important;color:#FFD700!important}
+    .loginBtn{padding:16px!important;font-size:17px!important;border-radius:14px!important}
+    .secureRow{display:flex;justify-content:space-around;margin-top:14px;font-size:11px;color:#888}
+    .dateBar{background:#FFD700;color:#000;text-align:center;padding:8px;font-size:13px;font-weight:bold}
+    .top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+    .logo{display:flex;gap:8px;align-items:center}
+    .logoIcon{width:38px;height:38px;border:2px solid #FFD700;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .logoIcon img{width:100%;height:100%;object-fit:cover}
+    .logo b{font-size:18px}
+    .logo span{font-size:10px;color:#FFD700;letter-spacing:3px}
+    .topRight{display:flex;gap:10px}
+    .bell,.avatar{width:36px;height:36px;background:#1A1A1A;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px}
+    .avatar{background:#FFD700}
+    .avatar img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .hero{margin:0 12px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80');background-size:cover;background-position:center;border-radius:20px;padding:18px;position:relative}
+    .live{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.6);border:1px solid #FFD700;padding:5px 10px;border-radius:20px;font-size:11px;color:#FFD700}
+    .hero small{color:#FFD700}
+    .hero h1{font-size:32px;margin:2px 0}
+    .hero h1 span{color:#FFD700}
+    .hero p{font-size:12px;color:#ccc;margin:2px 0}
+    .profitBox{background:rgba(0,0,0,.65);border-radius:14px;padding:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+    .profitBox b{font-size:22px}
+    .up{color:#22C55E;font-size:11px;background:#14532D;padding:2px 6px;border-radius:6px}
+    .down{color:#FCA5A5;font-size:11px;background:#7F1D1D;padding:2px 6px;border-radius:6px}
+    .miniStats{display:flex;gap:8px;margin-top:10px}
+    .mini{flex:1;background:rgba(0,0,0,.55);border-radius:10px;padding:8px;font-size:11px}
+    .mini b{font-size:14px;display:block}
+    .section{padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center}
+    .section b{font-size:17px}
+    .section span{color:#FFD700;font-size:13px;cursor:pointer}
+    .card{margin:12px;border-radius:20px;padding:16px;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+    .card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25))}
+    .card>*{position:relative;z-index:1}
+    .washCard{background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80')}
+    .gardenCard{background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80')}
+    .swiftCard{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80')}
+    .cardTop{display:flex;gap:10px;align-items:center}
+    .cardIcon{width:48px;height:48px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold}
+    .card h3{margin:0;font-size:19px}
+    .card p{margin:2px 0;font-size:12px;color:#ddd}
+    .pill{background:rgba(0,0,0,.55);display:inline-block;padding:6px 10px;border-radius:20px;font-size:12px;margin-top:8px}
+    .cardBottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px}
+    .arrow{width:32px;height:32px;background:#fff;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+    .prog{height:6px;background:rgba(255,255,255,.25);border-radius:10px;margin-top:8px;overflow:hidden}
+    .progFill{height:100%;background:#FFD700}
+    .bizHero{height:180px;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden;margin-bottom:12px;display:flex;align-items:flex-end;padding:16px}
+    .bizHero:before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15))}
+    .bizHero>*{position:relative;z-index:1}
+    .bizHero h2{margin:0;font-size:24px}
+    .bizHero p{margin:2px 0;font-size:12px;color:#ddd}
+    .collage{height:170px;border-radius:20px;overflow:hidden;display:flex;margin-bottom:12px;border:1px solid #FFD700}
+    .collage div{flex:1;background-size:cover;background-position:center}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;border-top:1px solid #222;padding:10px 0 12px;z-index:99}
+    .nav button{background:none;border:none;color:#888;font-size:12px;flex:1;cursor:pointer}
+    .nav button.active{color:#FFD700}
+    .aiBtn{width:58px;height:58px;background:#FFD700;border-radius:50%;font-size:20px;font-weight:900;margin:-32px auto 2px;border:4px solid #0A0A0A;display:flex;align-items:center;justify-content:center;color:#000;box-shadow:0 4px 15px rgba(255,215,0,.5)}
+    .hidden{display:none}
+    .detail{padding:16px}
+    .detailCard{background:#1A1A1A;border-radius:16px;padding:16px;margin:10px 0;border:1px solid #2A2A2A}
+    input,button,textarea,select{width:100%;padding:12px;border-radius:10px;border:none;margin:5px 0;font-size:14px}
+    input,textarea,select{background:#2A2A2A;color:#fff}
+    button{background:#FFD700;font-weight:bold;color:#000;cursor:pointer}
+    .chat{height:320px;overflow-y:auto;background:#000;border-radius:12px;padding:10px}
+    .msg{padding:10px;border-radius:10px;margin:6px 0;font-size:13px;word-break:break-word}
+    .me{background:#FFD700;color:#000;text-align:right}
+    .ai{background:#222}
+    .list-item{background:#222;padding:10px;border-radius:10px;margin:5px 0;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+    .finBox{background:#222;border-radius:12px;padding:12px;text-align:center;flex:1}
+    .finBox b{font-size:16px;display:block}
+    .quickBtn{flex:1;padding:12px!important;font-size:12px!important}
+  </style>
+</head>
+<body>
+  <div id="login">
+    <div class="loginWrap">
+      <div class="bossImg"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Boss profile"></div>
+      <div style="margin-top:10px;font-size:11px;letter-spacing:4px;color:#FFD700">THE BOSS</div>
+      <h1>BOSS <span>AI PRO</span></h1>
+      <p>Your Private Business Empire • Smart • Secure • Offline</p>
+      <div class="loginCard">
+        <h3 style="margin:0">Welcome Back, Boss</h3>
+        <small style="color:#888">Enter your secret PIN to unlock your empire</small>
+        <input id="pin" class="pinInput" type="password" inputmode="numeric" placeholder="••••" maxlength="6">
+        <button class="loginBtn" onclick="login()">UNLOCK MY BUSINESS</button>
+        <div class="secureRow"><span>PRIVATE</span><span>OFFLINE</span><span>SECURE</span><span>NO ADS</span></div>
+        <p style="font-size:11px;color:#666;margin-top:10px">First time? Create a PIN. Next time enter the same PIN.</p>
+      </div>
+      <p style="margin-top:18px;color:#555;font-size:11px">Gloss Up Wash • Green Crown Gardens • Swift Wheels Zim</p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div id="pageHome">
+      <div class="dateBar" id="dateBar">Loading...</div>
+      <div class="top">
+        <div class="logo">
+          <div class="logoIcon"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Logo"></div>
+          <div><b>BOSS</b><br><span>AI PRO</span></div>
+        </div>
+        <div class="topRight">
+          <div class="bell">Bell</div>
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Avatar"></div>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="live">BOSS AI LIVE</div>
+        <small id="greeting">Hello</small>
+        <h1>Boss<br><span>Boss</span></h1>
+        <p>Here's your business at a glance.</p>
+        <p id="heroStatus" style="color:#22C55E"></p>
+        <div class="profitBox">
+          <div>
+            <span style="font-size:11px;color:#aaa">TOTAL PROFIT</span><br>
+            <b id="totalProfit">$0.00</b> <span class="up" id="profitPct">0%</span><br>
+            <span style="font-size:11px;color:#aaa">margin overall</span>
+          </div>
+          <div style="font-size:18px;color:#FFD700">/\/\/\</div>
+        </div>
+        <div class="miniStats">
+          <div class="mini"><b id="todayEarn2">$0</b>Today</div>
+          <div class="mini"><b id="ordersCount2">0</b>Orders</div>
+          <div class="mini"><b id="bizCount2">3</b>Active Businesses</div>
+        </div>
+      </div>
+      <div class="section"><b>My Businesses</b><span onclick="showPage('BizAll')">View All &gt;</span></div>
+      <div id="bizCards"></div>
+    </div>
+
+    <div id="pageBiz" class="hidden detail">
+      <div onclick="showPage('Home')" style="color:#FFD700;cursor:pointer;margin-bottom:10px">Back to All Businesses</div>
+      <div class="bizHero" id="bizHero">
+        <div>
+          <div id="bizHeroBadge" style="background:#FFD700;color:#000;display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold">Open Now</div>
+          <h2 id="bizTitle2">Business</h2>
+          <p id="bizDesc2">Description</p>
+        </div>
+      </div>
+      <div class="detailCard">
+        <h2 id="bizTitle">Business</h2>
+        <p id="bizDesc" style="color:#aaa;font-size:13px"></p>
+        <h1 id="bizProfit" style="color:#FFD700">$0 Profit</h1>
+        <p id="bizPct" style="font-size:13px;color:#22C55E"></p>
+        <div style="display:flex;gap:10px">
+          <div class="finBox"><span style="font-size:11px;color:#888">SALES</span><b id="bizSales">$0</b></div>
+          <div class="finBox"><span style="font-size:11px;color:#888">EXPENSES</span><b id="bizExp">$0</b></div>
+          <div class="finBox"><span style="font-size:11px;color:#888">BOOKINGS</span><b id="bizBooks">0</b></div>
+        </div>
+      </div>
+      <div class="detailCard">
+        <h3>What Happened Today?</h3>
+        <input id="jobDesc" placeholder="What happened? e.g. Washed 2 cars Borrowdale">
+        <input id="jobMoney" type="number" step="0.01" placeholder="Money Made $">
+        <input id="jobExp" type="number" step="0.01" placeholder="Expenses $ e.g. Soap 5">
+        <input id="jobCust" placeholder="Customer Name + Number">
+        <button onclick="addJob()">+ SAVE TO THIS BUSINESS</button>
+      </div>
+      <div class="detailCard">
+        <h3>Add Booking - With Date</h3>
+        <input id="bName" placeholder="Customer Name">
+        <input id="bDate" type="date">
+        <input id="bTime" type="time">
+        <input id="bPlace" placeholder="Location">
+        <button onclick="addBooking()">+ SAVE BOOKING</button>
+      </div>
+      <div class="detailCard">
+        <h3>History + Dates</h3>
+        <div id="bizHistory"></div>
+      </div>
+    </div>
+
+    <div id="pageAI" class="hidden detail">
+      <div class="detailCard" style="text-align:center">
+        <div style="width:80px;height:80px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #FFD700">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Boss AI" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <h2 style="color:#FFD700;margin:8px 0 0">BOSS AI ASSISTANT</h2>
+        <p style="color:#aaa;font-size:12px">Your smart business partner - Ask anything</p>
+      </div>
+      <div class="detailCard">
+        <div class="chat" id="chat">
+          <div class="msg ai">Hi Boss! Ask me: How is Wash doing? / Today plan / My money / Who booked me? / What is my profit %?</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="q" placeholder="Ask BOSS AI..." style="flex:3" onkeydown="if(event.key==='Enter')askAI()">
+          <button onclick="askAI()" style="flex:1">ASK</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button class="quickBtn" onclick="quickAsk('How is Wash doing?')">Wash?</button>
+          <button class="quickBtn" onclick="quickAsk('My money?')">My Money?</button>
+          <button class="quickBtn" onclick="quickAsk('Who booked me?')">Bookings?</button>
+        </div>
+      </div>
+      <div class="detailCard">
+        <h3>Goals + Dates</h3>
+        <p style="font-size:13px">Daily $20 | Weekly $100 | Monthly $400 | Target $12,000 Land</p>
+        <div id="goalText" style="font-size:13px"></div>
+        <div id="upcoming" style="font-size:13px;margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div id="pageBizAll" class="hidden detail">
+      <div class="collage">
+        <div style="background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=600&q=80')"></div>
+        <div style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80')"></div>
+      </div>
+      <div style="text-align:center;margin-top:-50px;position:relative;z-index:2;text-shadow:0 2px 10px #000">
+        <h2 style="margin:0">All Financial Records</h2>
+        <p style="font-size:12px;color:#ddd;margin:2px">Every dollar in, every dollar out</p>
+        <p style="font-size:11px;color:#FFD700">Gloss Up Wash • Green Crown Gardens • Swift Wheels Zim</p>
+      </div>
+      <div class="detailCard" style="margin-top:16px">
+        <h3>Totals - All Businesses</h3>
+        <div style="display:flex;gap:10px">
+          <div class="finBox"><span style="font-size:11px;color:#888">TOTAL SALES</span><b id="allSales" style="color:#22C55E">$0</b></div>
+          <div class="finBox"><span style="font-size:11px;color:#888">TOTAL EXPENSES</span><b id="allExp" style="color:#EF4444">$0</b></div>
+          <div class="finBox"><span style="font-size:11px;color:#888">TOTAL PROFIT</span><b id="allProfit" style="color:#FFD700">$0</b></div>
+        </div>
+        <p id="allPct" style="font-size:13px;color:#22C55E;margin-top:10px"></p>
+      </div>
+      <div class="detailCard"><h3>Profit % Per Business</h3><div id="bizFinance"></div></div>
+      <div class="detailCard">
+        <h3>Debts - Who Owes Me?</h3>
+        <input id="debtName" placeholder="Who owes you?">
+        <input id="debtAmt" type="number" step="0.01" placeholder="Amount $">
+        <button onclick="addDebt()" style="background:#FF9800">+ ADD DEBT</button>
+        <div id="debtList"></div>
+      </div>
+      <div class="detailCard"><h3>All Bookings - With Dates</h3><div id="allBookings"></div></div>
+      <div class="detailCard"><h3>All History</h3><div id="allHistory"></div></div>
+      <div class="detailCard">
+        <h3>Link To Laptop</h3>
+        <button onclick="exportData()">EXPORT CODE</button>
+        <textarea id="exportBox" placeholder="Code here..."></textarea>
+        <button onclick="importData()" style="background:#25D366;color:#fff">IMPORT CODE</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="navHome" class="active" onclick="showPage('Home')">Home</button>
+      <button id="navAI" onclick="showPage('AI')"><div class="aiBtn">AI</div>Boss AI</button>
+      <button id="navBiz" onclick="showPage('BizAll')">Businesses</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_BIZ = [
+      {id:'wash',name:'Gloss Up Wash',icon:'Car',desc:'Car Wash',price:'$5 - $10 / service',badge:'Open Now',card:'washCard',today:'+ $186 today',sub:'12 washes'},
+      {id:'garden',name:'Green Crown Gardens',icon:'Crown',desc:'Landscaping',price:'$20 / $50 / $100 packages',badge:'2 Jobs Today',card:'gardenCard',today:'+ $250 today',sub:'2 jobs in progress'},
+      {id:'swift',name:'Swift Wheels Zim',icon:'Car',desc:'Buy & Sell Cars',price:'8 Cars Listed - Harare',badge:'FAST',card:'swiftCard',today:'+ $450 sold',sub:'1 deal pending'}
+    ];
+    let myPin = localStorage.getItem('pinFinalAll') || '';
+    let businesses = JSON.parse(localStorage.getItem('bizFinalAll') || 'null') || DEFAULT_BIZ;
+    let jobs = JSON.parse(localStorage.getItem('jobsFinalAll') || '[]');
+    let bookings = JSON.parse(localStorage.getItem('bookFinalAll') || '[]');
+    let debts = JSON.parse(localStorage.getItem('debtFinalAll') || '[]');
+    let currentId = businesses[0].id;
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const localISO = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const getBiz = id => businesses.find(b => b.id === id) || businesses[0];
+    const fmtPct = pct => (pct > 0 ? '+' : '') + pct + '%';
+
+    function login() {
+      const p = document.getElementById('pin').value.trim();
+      if (!p) return alert('Enter PIN');
+      if (!myPin) { myPin = p; localStorage.setItem('pinFinalAll', p); alert('PIN created.'); }
+      if (p !== myPin) return alert('Wrong PIN');
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      render();
+    }
+
+    function save() {
+      localStorage.setItem('bizFinalAll', JSON.stringify(businesses));
+      localStorage.setItem('jobsFinalAll', JSON.stringify(jobs));
+      localStorage.setItem('bookFinalAll', JSON.stringify(bookings));
+      localStorage.setItem('debtFinalAll', JSON.stringify(debts));
+      render();
+    }
+
+    function showPage(p) {
+      for (const [id, key] of [['pageHome','Home'],['pageBiz','Biz'],['pageAI','AI'],['pageBizAll','BizAll']]) {
+        document.getElementById(id).classList.toggle('hidden', p !== key);
+      }
+      document.getElementById('navHome').classList.toggle('active', p === 'Home');
+      document.getElementById('navAI').classList.toggle('active', p === 'AI');
+      document.getElementById('navBiz').classList.toggle('active', p === 'BizAll');
+      if (p === 'BizAll') renderBizAll();
+    }
+
+    function openBiz(id) { currentId = id; showPage('Biz'); renderBiz(); }
+
+    function addJob() {
+      const m = parseFloat(document.getElementById('jobMoney').value) || 0;
+      const e = parseFloat(document.getElementById('jobExp').value) || 0;
+      const d = document.getElementById('jobDesc').value.trim() || 'Job';
+      const c = document.getElementById('jobCust').value.trim();
+      const biz = getBiz(currentId);
+      jobs.push({bizId:biz.id,biz:biz.name,desc:d,money:m,exp:e,cust:c,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),day:new Date().toDateString()});
+      ['jobDesc','jobMoney','jobExp','jobCust'].forEach(id => document.getElementById(id).value = '');
+      save();
+      alert('Saved to ' + biz.name + ': Profit $' + (m - e).toFixed(2));
+    }
+
+    function addBooking() {
+      const biz = getBiz(currentId);
+      const b = {
+        bizId: biz.id,
+        biz: biz.name,
+        name: document.getElementById('bName').value.trim() || 'Customer',
+        date: document.getElementById('bDate').value,
+        time: document.getElementById('bTime').value,
+        place: document.getElementById('bPlace').value.trim()
+      };
+      if (!b.date) return alert('Pick date');
+      bookings.push(b);
+      ['bName','bDate','bTime','bPlace'].forEach(id => document.getElementById(id).value = '');
+      save();
+      alert('Booking saved for ' + b.date);
+    }
+
+    function addDebt() {
+      const n = document.getElementById('debtName').value.trim() || 'Someone';
+      const a = parseFloat(document.getElementById('debtAmt').value);
+      if (!Number.isFinite(a) || a <= 0) return;
+      debts.push({n, a});
+      document.getElementById('debtName').value = '';
+      document.getElementById('debtAmt').value = '';
+      save();
+    }
+
+    function exportData() {
+      const bytes = new TextEncoder().encode(JSON.stringify({businesses,jobs,bookings,debts}));
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      document.getElementById('exportBox').value = btoa(bin);
+      alert('Copy code to laptop!');
+    }
+
+    function importData() {
+      try {
+        const bin = atob(document.getElementById('exportBox').value.trim());
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const d = JSON.parse(new TextDecoder().decode(bytes));
+        if (!Array.isArray(d.businesses) || !Array.isArray(d.jobs) || !Array.isArray(d.bookings) || !Array.isArray(d.debts)) throw new Error();
+        businesses = d.businesses; jobs = d.jobs; bookings = d.bookings; debts = d.debts;
+        save();
+        alert('Linked!');
+      } catch { alert('Invalid code'); }
+    }
+
+    function quickAsk(t) { document.getElementById('q').value = t; askAI(); }
+
+    function askAI() {
+      const inp = document.getElementById('q');
+      const raw = inp.value.trim();
+      const q = raw.toLowerCase();
+      if (!q) return;
+      const chat = document.getElementById('chat');
+      const sales = jobs.reduce((a,x) => a + x.money, 0);
+      const exp = jobs.reduce((a,x) => a + x.exp, 0);
+      const profit = sales - exp;
+      const pct = sales ? Math.round(profit / sales * 100) : 0;
+      const todayStr = new Date().toDateString();
+      const todayISO = localISO();
+      let ans = 'Ask: How is Wash doing? / Today plan / My money / Who booked me? / Profit %?';
+      const fb = businesses.find(b => q.includes(b.name.toLowerCase().split(' ')[0]));
+      if (fb) {
+        const js = jobs.filter(j => (j.bizId || j.biz) === fb.id || j.biz === fb.name);
+        const ss = js.reduce((a,x) => a + x.money, 0);
+        const ee = js.reduce((a,x) => a + x.exp, 0);
+        const pp = ss ? Math.round((ss - ee) / ss * 100) : 0;
+        ans = `${fb.name}: Sales $${ss}, Expenses $${ee}, Profit $${ss - ee} (${pp}% profit), Jobs ${js.length}`;
+      } else if (q.includes('profit') || q.includes('%')) {
+        ans = `Total Profit $${profit} (${pct}% margin). Sales $${sales} - Expenses $${exp}`;
+      } else if (q.includes('today') || q.includes('plan')) {
+        const todaySales = jobs.filter(j => j.day === todayStr).reduce((a,x) => a + x.money, 0);
+        const todayBooks = bookings.filter(b => b.date === todayISO).length;
+        ans = `Today ${todayStr}: Made $${todaySales}, Bookings today: ${todayBooks}`;
+      } else if (q.includes('money')) {
+        ans = `Sales $${sales} - Expenses $${exp} = Profit $${profit} (${pct}%). Left to $12,000: $${Math.max(0, 12000 - profit)}`;
+      } else if (q.includes('book')) {
+        ans = bookings.length ? bookings.slice(-3).map(b => `${b.biz} ${b.name} ${b.date}`).join(' | ') : 'No bookings yet.';
+      }
+      const me = document.createElement('div'); me.className = 'msg me'; me.textContent = raw;
+      const ai = document.createElement('div'); ai.className = 'msg ai'; ai.textContent = ans;
+      chat.append(me, ai);
+      inp.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function render() {
+      const now = new Date();
+      const today = now.toDateString();
+      const dateStr = now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      const sales = jobs.reduce((a,x) => a + x.money, 0);
+      const exp = jobs.reduce((a,x) => a + x.exp, 0);
+      const profit = sales - exp;
+      const pct = sales ? Math.round(profit / sales * 100) : 0;
+      const todaySales = jobs.filter(j => j.day === today).reduce((a,x) => a + x.money, 0);
+
+      document.getElementById('greeting').textContent = now.getHours() < 12 ? 'Good Morning' : now.getHours() < 18 ? 'Good Afternoon' : 'Good Evening';
+      document.getElementById('dateBar').textContent = `Today: ${dateStr} - All systems active`;
+      document.getElementById('heroStatus').textContent = `${dateStr} - All systems active`;
+      document.getElementById('totalProfit').textContent = '$' + profit.toFixed(2);
+      const pctEl = document.getElementById('profitPct');
+      pctEl.textContent = fmtPct(pct);
+      pctEl.className = profit < 0 ? 'down' : 'up';
+      document.getElementById('todayEarn2').textContent = '$' + todaySales;
+      document.getElementById('ordersCount2').textContent = jobs.length;
+      document.getElementById('bizCount2').textContent = businesses.length;
+
+      document.getElementById('bizCards').innerHTML = businesses.map(b => {
+        const js = jobs.filter(j => (j.bizId || j.biz) === b.id || j.biz === b.name);
+        const s2 = js.reduce((a,x) => a + x.money, 0);
+        const e2 = js.reduce((a,x) => a + x.exp, 0);
+        const p2 = s2 - e2;
+        const pp = s2 ? Math.round(p2 / s2 * 100) : 0;
+        const t2 = js.filter(j => j.day === today).reduce((a,x) => a + x.money, 0);
+        const showToday = js.length ? `+ $${t2} today` : b.today;
+        return `<div class="card ${esc(b.card)}" onclick="openBiz('${esc(b.id)}')">
+          <div class="cardTop"><div class="cardIcon">${esc(b.icon)}</div><div><h3>${esc(b.name)}</h3><p>${esc(b.desc)}</p><p style="color:#22C55E">${esc(b.badge)} - ${pp}% profit</p></div></div>
+          <div><span class="pill">${esc(b.price)}</span></div>
+          <div class="prog"><div class="progFill" style="width:${Math.min(100,Math.max(0,pp))}%"></div></div>
+          <div class="cardBottom"><span>${esc(showToday)} - ${esc(b.sub)} - Profit $${p2}</span><span class="arrow">&gt;</span></div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('goalText').textContent = `Today $${todaySales} / $20 Daily - Profit $${profit} total (${pct}%)`;
+      const up = bookings.slice().sort((a,b) => a.date.localeCompare(b.date)).slice(0,3);
+      document.getElementById('upcoming').innerHTML = up.length
+        ? up.map(b => `UPCOMING: ${esc(b.biz)} - ${esc(b.name)} on ${esc(b.date)} at ${esc(b.time)}`).join('<br>')
+        : 'No upcoming bookings.';
+      renderBiz();
+      renderBizAll();
+    }
+
+    function renderBiz() {
+      const info = getBiz(currentId);
+      const js = jobs.filter(j => (j.bizId || j.biz) === info.id || j.biz === info.name);
+      const s = js.reduce((a,x) => a + x.money, 0);
+      const e = js.reduce((a,x) => a + x.exp, 0);
+      const p = s - e;
+      const pp = s ? Math.round(p / s * 100) : 0;
+      const bk = bookings.filter(b => (b.bizId || b.biz) === info.id || b.biz === info.name);
+      const photos = {
+        wash:'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80',
+        garden:'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80',
+        swift:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80'
+      };
+      document.getElementById('bizHero').style.backgroundImage = `url('${photos[info.id] || photos.wash}')`;
+      document.getElementById('bizTitle2').textContent = info.name;
+      document.getElementById('bizDesc2').textContent = `${info.desc} - ${info.price}`;
+      document.getElementById('bizHeroBadge').textContent = info.badge;
+      document.getElementById('bizTitle').textContent = info.name;
+      document.getElementById('bizDesc').textContent = `${info.desc} - ${info.price}`;
+      document.getElementById('bizProfit').textContent = `$${p} Profit`;
+      document.getElementById('bizPct').textContent = `${pp}% profit margin - Sales $${s} - Expenses $${e}`;
+      document.getElementById('bizSales').textContent = '$' + s;
+      document.getElementById('bizExp').textContent = '$' + e;
+      document.getElementById('bizBooks').textContent = bk.length;
+      document.getElementById('bizHistory').innerHTML = js.slice().reverse().map(j =>
+        `<div class="list-item"><span><b>${esc(j.desc)}</b><br><small>${esc(j.cust)} - ${esc(j.date)} - Exp $${j.exp}</small></span><b>$${j.money}</b></div>`
+      ).join('') || 'No jobs yet for this business.';
+    }
+
+    function renderBizAll() {
+      const s = jobs.reduce((a,x) => a + x.money, 0);
+      const e = jobs.reduce((a,x) => a + x.exp, 0);
+      const p = s - e;
+      const pct = s ? Math.round(p / s * 100) : 0;
+      document.getElementById('allSales').textContent = '$' + s;
+      document.getElementById('allExp').textContent = '$' + e;
+      document.getElementById('allProfit').textContent = '$' + p;
+      document.getElementById('allPct').textContent = p >= 0
+        ? `${pct}% profit margin overall - You keep $${pct} from every $100 you make.`
+        : `${pct}% margin overall - Expenses exceed sales by $${Math.abs(p)}.`;
+      document.getElementById('bizFinance').innerHTML = businesses.map(b => {
+        const js = jobs.filter(j => (j.bizId || j.biz) === b.id || j.biz === b.name);
+        const ss = js.reduce((a,x) => a + x.money, 0);
+        const ee = js.reduce((a,x) => a + x.exp, 0);
+        const pp = ss ? Math.round((ss - ee) / ss * 100) : 0;
+        return `<div class="list-item"><span><b>${esc(b.name)}</b><br><small>Sales $${ss} - Exp $${ee} - Profit $${ss - ee}</small></span><b style="color:#FFD700">${pp}%</b></div>`;
+      }).join('');
+      document.getElementById('debtList').innerHTML = debts.map(d =>
+        `<div class="list-item"><span>${esc(d.n)}</span><b>$${d.a}</b></div>`
+      ).join('') || 'No debts.';
+      document.getElementById('allBookings').innerHTML = bookings.slice().sort((a,b) => a.date.localeCompare(b.date)).map(b =>
+        `<div class="list-item"><span><b>${esc(b.biz)} - ${esc(b.name)}</b><br><small>${esc(b.date)} at ${esc(b.time)} - ${esc(b.place)}</small></span><b>Date</b></div>`
+      ).join('') || 'No bookings yet.';
+      document.getElementById('allHistory').innerHTML = jobs.slice().reverse().map(j =>
+        `<div class="list-item"><span><b>${esc(j.biz)} - ${esc(j.desc)}</b><br><small>${esc(j.cust)} - ${esc(j.date)}</small></span><b>$${j.money} (Profit $${j.money - j.exp})</b></div>`
+      ).join('') || 'No history yet.';
+    }
+
+    render();
+  </script>
+</body>
+</html>
